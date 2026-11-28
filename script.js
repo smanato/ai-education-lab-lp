@@ -51,6 +51,25 @@ for (const link of checkoutLinks) {
   });
 }
 
+for (const button of document.querySelectorAll("[data-copy]")) {
+  const promptText = document.getElementById(button.dataset.copy);
+  const result = button.parentElement.querySelector(".copy-result");
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(promptText.textContent);
+      result.textContent = "聞き方をコピーしました。";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(promptText);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      result.replaceChildren("上の文章を選択して", document.createElement("wbr"), "コピーしてください。");
+    }
+  });
+}
+
 showLaunchState();
 window.addEventListener("pageshow", showLaunchState);
 document.addEventListener("visibilitychange", () => {
