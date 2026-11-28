@@ -1,26 +1,52 @@
-const deadline = new Date("2026-04-30T23:59:59+09:00").getTime();
-const countdown = document.getElementById("countdown");
+const launchTime = Date.parse(document.getElementById("launch-time").dateTime);
+const launchStatus = document.getElementById("launch-status");
+const heroOpening = document.getElementById("hero-opening");
+const countdown = document.getElementById("time-left");
+const checkoutLinks = document.querySelectorAll("[data-checkout-url]");
+let timer;
 
-function pad(value) {
-  return String(value).padStart(2, "0");
+function showLaunchState() {
+  window.clearTimeout(timer);
+  const remaining = launchTime - Date.now();
+
+  if (remaining > 0) {
+    const totalMinutes = Math.ceil(remaining / 60000);
+    const days = Math.floor(totalMinutes / 1440);
+    const hours = Math.floor((totalMinutes % 1440) / 60);
+    const minutes = totalMinutes % 60;
+    countdown.textContent = `受付開始まで あと ${days ? days + "日 " : ""}${days || hours ? hours + "時間 " : ""}${minutes}分`;
+    countdown.hidden = false;
+    timer = window.setTimeout(showLaunchState, remaining % 60000 || 60000);
+    return;
+  }
+
+  countdown.hidden = true;
+  heroOpening.textContent = "参加申し込み受付中";
+  launchStatus.textContent = "ご希望のプランを選んで、申し込み画面へお進みください。";
+  for (const link of checkoutLinks) {
+    const state = link.closest(".plan").querySelector(".plan-state");
+    if (link.dataset.checkoutUrl) {
+      link.href = link.dataset.checkoutUrl;
+      link.hidden = false;
+      state.hidden = true;
+    } else {
+      state.textContent = "申し込み先を準備しています";
+    }
+  }
 }
 
-function renderCountdown() {
-  const diff = Math.max(0, deadline - Date.now());
-  const totalSeconds = Math.floor(diff / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  countdown.textContent = `${days}日 ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-}
-
-document.querySelectorAll("[data-cta]").forEach((link) => {
+for (const link of checkoutLinks) {
   link.addEventListener("click", () => {
-    sessionStorage.setItem("aiEducationLabClicked", "true");
+    try {
+      sessionStorage.setItem("aiEducationLabClicked", "true");
+    } catch {
+      // The checkout link still works if the browser disables storage.
+    }
   });
-});
+}
 
-renderCountdown();
-setInterval(renderCountdown, 1000);
+showLaunchState();
+window.addEventListener("pageshow", showLaunchState);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) showLaunchState();
+});
