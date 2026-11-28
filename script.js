@@ -2,6 +2,7 @@ const launchTime = Date.parse(document.getElementById("launch-time").dateTime);
 const launchStatus = document.getElementById("launch-status");
 const heroOpening = document.getElementById("hero-opening");
 const countdown = document.getElementById("time-left");
+const remainingLabel = document.getElementById("time-remaining");
 const checkoutLinks = document.querySelectorAll("[data-checkout-url]");
 let timer;
 
@@ -14,7 +15,7 @@ function showLaunchState() {
     const days = Math.floor(totalMinutes / 1440);
     const hours = Math.floor((totalMinutes % 1440) / 60);
     const minutes = totalMinutes % 60;
-    countdown.textContent = `受付開始まで あと ${days ? days + "日 " : ""}${days || hours ? hours + "時間 " : ""}${minutes}分`;
+    remainingLabel.textContent = `あと ${days ? days + "日 " : ""}${days || hours ? hours + "時間 " : ""}${minutes}分`;
     countdown.hidden = false;
     timer = window.setTimeout(showLaunchState, remaining % 60000 || 60000);
     return;
@@ -22,7 +23,12 @@ function showLaunchState() {
 
   countdown.hidden = true;
   heroOpening.textContent = "参加申し込み受付中";
-  launchStatus.textContent = "ご希望のプランを選んで、申し込み画面へお進みください。";
+  launchStatus.replaceChildren(
+    "ご希望のプランを", document.createElement("wbr"),
+    "選んで、", document.createElement("wbr"),
+    "申し込み画面へ", document.createElement("wbr"),
+    "お進みください。"
+  );
   for (const link of checkoutLinks) {
     const state = link.closest(".plan").querySelector(".plan-state");
     if (link.dataset.checkoutUrl) {
@@ -30,7 +36,7 @@ function showLaunchState() {
       link.hidden = false;
       state.hidden = true;
     } else {
-      state.textContent = "申し込み先を準備しています";
+      state.replaceChildren("申し込み先を", document.createElement("wbr"), "準備しています");
     }
   }
 }
