@@ -15,7 +15,7 @@
     <meta property="og:image:alt" content="ノートを広げ、一緒に宿題に取り組む親子" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://smanato.github.io/ai-education-lab-lp/" />
-    <link rel="stylesheet" href="styles.css?v=2027-01" />
+    <link rel="stylesheet" href="styles.css?v=2027-01-long" />
   </head>
   <body id="top">
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -33,68 +33,76 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-spread">
-          <div class="hero-copy">
+          <div class="hero-title-block">
             <h1 id="hero-title"><span class="hero-prefix">我が子の可能性を広げる</span><span class="hero-name"><span lang="en">AI</span>教育ラボ</span></h1>
-            <p class="hero-lead">いつもの教科書から、<br />親子で解けるクイズを作ろう。</p>
-            <p class="hero-description">算数で手が止まったら、図でヒントをもらう。理科で見つけたことを、親子で話してみる。AI教育ラボでは、子どもの宿題にAIを生かす方法を、保護者の方に向けてお届けします。</p>
+            <p class="hero-lead"><span class="phrase">いつもの教科書から、</span><br /><span class="phrase">親子で解ける</span><span class="phrase">クイズを作ろう。</span></p>
             <p class="hero-opening" id="hero-opening">2027年1月1日（金）受付開始</p>
+          </div>
+          <figure class="hero-photo">
+            <img src="assets/family-study.webp" srcset="assets/family-study-small.webp 768w, assets/family-study.webp 1536w" sizes="(min-width: 1160px) 1040px, 90vw" width="1536" height="1024" alt="並んで座った親子が、自分たちの方を向いたノートパソコンで葉の図を見ている。" fetchpriority="high" />
+          </figure>
+          <div class="hero-copy reading">
+            <p class="hero-description">算数で手が止まったら、図でヒントをもらう。理科で見つけたことを、親子で話してみる。AI教育ラボでは、子どもの宿題にAIを生かす方法を、保護者の方に向けてお届けします。</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#entry">参加方法・料金を見る<span class="arrow" aria-hidden="true">↓</span></a>
               <a class="text-link" href="#practice">家庭での使い方を見る</a>
             </div>
           </div>
-          <figure class="hero-photo">
-            <img src="assets/family-study.webp" srcset="assets/family-study-small.webp 768w, assets/family-study.webp 1536w" sizes="(min-width: 1160px) 690px, (min-width: 801px) 54vw, 100vw" width="1536" height="1024" alt="並んで座った親子が、自分たちの方を向いたノートパソコンで葉の図を見ている。" fetchpriority="high" />
-          </figure>
         </div>
       </section>
 
       <section class="practice section" id="practice" aria-labelledby="practice-title">
         <div class="wrap">
-          <div class="section-intro">
+          <div class="section-intro reading">
             <h2 id="practice-title">宿題で試せる、<br class="mobile-break" />3つの使い方</h2>
             <p>教科書やノートを手元に置いて、保護者のスマホから聞いてみましょう。ChatGPTやNotebookLMで使える聞き方を、学年や単元に合わせて試せます。</p>
           </div>
           <div class="lesson-grid">
             <article class="lesson">
-              <img src="assets/textbook-photo.webp" width="840" height="560" loading="lazy" alt="葉の絵が載った学習プリントを、保護者がスマホで撮影している。" />
-              <h3>教科書からクイズを作る</h3>
-              <p>今日習ったページを撮り、学年と一緒にAIに伝えます。問題を一つずつ出してもらえば、親子で答えを確かめながら復習できます。</p>
-              <details>
-                <summary>聞き方の例を見る</summary>
-                <p>「このページから、小学3年生向けの復習クイズを3問作ってください。1問ずつ出して、子どもが答えたら次の問題に進んでください」</p>
-              </details>
+              <h3 class="reading"><span class="phrase">教科書から</span><span class="phrase">クイズを作る</span></h3>
+              <img src="assets/textbook-photo.webp" srcset="assets/textbook-photo.webp 840w, assets/textbook-photo-wide.webp 1536w" sizes="(min-width: 1160px) 1040px, 90vw" width="1536" height="1024" loading="lazy" alt="葉の絵が載った学習プリントを、保護者がスマホで撮影している。" />
+              <div class="lesson-body reading">
+                <p>今日習ったページを撮り、学年と一緒にAIに伝えます。問題を一つずつ出してもらえば、親子で答えを確かめながら復習できます。</p>
+                <details open>
+                  <summary>聞き方の例</summary>
+                  <p>「このページから、小学3年生向けの復習クイズを3問作ってください。1問ずつ出して、子どもが答えたら次の問題に進んでください」</p>
+                </details>
+              </div>
             </article>
             <article class="lesson">
-              <img src="assets/fraction-hint.webp" width="840" height="560" loading="lazy" alt="同じ大きさの円を、緑は2等分、黄色は4等分にした分数の教材。" />
-              <h3>算数は図で考えてみる</h3>
-              <p>分数のように言葉だけでは伝えにくいところは、図にしてもらいましょう。図を手がかりに、お子さんが自分で気づく時間を作れます。</p>
-              <details>
-                <summary>聞き方の例を見る</summary>
-                <p>「同じ大きさの丸を2つ描いて、2分の1と4分の2を比べる図を作ってください。最初は、どこを見ればよいかヒントを一つだけください」</p>
-              </details>
+              <h3 class="reading"><span class="phrase">算数は</span><span class="phrase">図で考えてみる</span></h3>
+              <img src="assets/fraction-hint.webp" srcset="assets/fraction-hint.webp 840w, assets/fraction-hint-wide.webp 1536w" sizes="(min-width: 1160px) 1040px, 90vw" width="1536" height="1024" loading="lazy" alt="同じ大きさの円を、緑は2等分、黄色は4等分にした分数の教材。" />
+              <div class="lesson-body reading">
+                <p>分数のように言葉だけでは伝えにくいところは、図にしてもらいましょう。図を手がかりに、お子さんが自分で気づく時間を作れます。</p>
+                <details open>
+                  <summary>聞き方の例</summary>
+                  <p>「同じ大きさの丸を2つ描いて、2分の1と4分の2を比べる図を作ってください。最初は、どこを見ればよいかヒントを一つだけください」</p>
+                </details>
+              </div>
             </article>
             <article class="lesson">
-              <img src="assets/talk-it-through.webp" width="840" height="560" loading="lazy" alt="女の子がノートに描いた葉を指し、お母さんに気づいたことを話している。" />
-              <h3>気づいたことを言葉にする</h3>
-              <p>理科で葉を観察したあと、何から書けばよいか迷うことも。AIに質問を一つ考えてもらい、親子で話してからノートにまとめます。</p>
-              <details>
-                <summary>聞き方の例を見る</summary>
-                <p>「葉を観察した子に、形や色で気づいたことを聞きたいです。子どもが自分の言葉で話せるように、短い質問を一つ考えてください」</p>
-              </details>
+              <h3 class="reading"><span class="phrase">気づいたことを</span><span class="phrase">言葉にする</span></h3>
+              <img src="assets/talk-it-through.webp" srcset="assets/talk-it-through.webp 840w, assets/talk-it-through-wide.webp 1536w" sizes="(min-width: 1160px) 1040px, 90vw" width="1536" height="1024" loading="lazy" alt="女の子がノートに描いた葉を指し、お母さんに気づいたことを話している。" />
+              <div class="lesson-body reading">
+                <p>理科で葉を観察したあと、何から書けばよいか迷うことも。AIに質問を一つ考えてもらい、親子で話してからノートにまとめます。</p>
+                <details open>
+                  <summary>聞き方の例</summary>
+                  <p>「葉を観察した子に、形や色で気づいたことを聞きたいです。子どもが自分の言葉で話せるように、短い質問を一つ考えてください」</p>
+                </details>
+              </div>
             </article>
           </div>
-          <p class="study-note">AIが出した問題や説明は、教科書と見比べながら使いましょう。</p>
+          <p class="study-note reading">AIが出した問題や説明は、教科書と見比べながら使いましょう。</p>
         </div>
       </section>
 
       <section class="membership section" id="membership" aria-labelledby="membership-title">
         <div class="wrap membership-spread">
+          <h2 id="membership-title" class="reading"><span class="phrase">両プラン共通の</span><br /><span class="phrase">教材とサポート</span></h2>
           <div class="support-image">
             <img src="assets/study-notebooks.webp" width="1050" height="700" loading="lazy" alt="日差しの入る机に並べたノートと鉛筆。" />
           </div>
-          <div class="support-copy">
-            <h2 id="membership-title">両プラン共通の<br />教材とサポート</h2>
+          <div class="support-copy reading">
             <dl class="support-list">
               <div>
                 <dt>月2回の教材配信</dt>
@@ -113,14 +121,15 @@
                 <dd>そのまま使える質問文、設定ガイド、親子の声かけテンプレートを用意しています。</dd>
               </div>
             </dl>
+            <a class="button button-primary support-action" href="#entry">プランと料金を見る<span class="arrow" aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
 
       <section class="voices section" aria-labelledby="voices-title">
         <div class="wrap">
-          <h2 id="voices-title">先行参加したママの声</h2>
-          <div class="voice-grid">
+          <h2 id="voices-title" class="reading"><span class="phrase">先行参加した</span><span class="phrase">ママの声</span></h2>
+          <div class="voice-grid reading">
             <figure class="voice">
               <blockquote>プロンプト集を見て、これは安すぎると思いました。学校のテスト前にすぐ使えそうです。</blockquote>
               <figcaption>小5女の子のママ</figcaption>
@@ -134,7 +143,7 @@
               <figcaption>小3と中2のママ</figcaption>
             </figure>
           </div>
-          <p class="voice-note">いただいた感想を読みやすく整えて掲載しています。</p>
+          <p class="voice-note reading">いただいた感想を読みやすく整えて掲載しています。</p>
         </div>
       </section>
 
@@ -153,14 +162,14 @@
               <h3>月額プラン</h3>
               <p class="plan-price">月ごとのお支払い</p>
               <p class="plan-description">会費と継続課金の条件は、Squareの申し込み画面でご確認ください。</p>
-              <a class="button button-light" data-cta data-checkout-url="https://square.link/u/E69ID0J7" hidden>月額プランを申し込む<span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="button button-light" data-cta data-checkout-url="https://square.link/u/E69ID0J7" hidden>月額で申し込む<span class="arrow" aria-hidden="true">↗</span></a>
               <p class="plan-state">受付開始前</p>
             </article>
             <article class="plan">
               <h3>買い切りプラン</h3>
               <p class="plan-price"><strong>10,000</strong>円</p>
               <p class="plan-description">購入時にまとめてお支払いいただくプランです。</p>
-              <a class="button button-light" data-cta data-checkout-url="" hidden>買い切りプランを購入する<span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="button button-light" data-cta data-checkout-url="" hidden>買い切りで購入する<span class="arrow" aria-hidden="true">↗</span></a>
               <p class="plan-state">受付開始前</p>
             </article>
           </div>
@@ -170,7 +179,7 @@
     </main>
     <footer class="footer">
       <div class="wrap footer-inner">
-        <span>我が子の可能性を広げるAI教育ラボ</span>
+        <span><span class="phrase">我が子の可能性を広げる</span><span class="phrase">AI教育ラボ</span></span>
         <a class="text-link" href="#top">ページの先頭へ<span aria-hidden="true"> ↑</span></a>
       </div>
     </footer>
