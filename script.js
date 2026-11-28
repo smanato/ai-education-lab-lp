@@ -1,10 +1,20 @@
 const launchTime = Date.parse(document.getElementById("launch-time").dateTime);
 const launchStatus = document.getElementById("launch-status");
-const heroOpening = document.getElementById("hero-opening");
+const openingLabels = document.querySelectorAll("#hero-opening, [data-opening-label]");
 const countdown = document.getElementById("time-left");
 const remainingLabel = document.getElementById("time-remaining");
 const checkoutLinks = document.querySelectorAll("[data-checkout-url]");
 let timer;
+
+const masthead = document.querySelector(".masthead");
+if (masthead && "ResizeObserver" in window) {
+  const updateAnchorOffset = () => {
+    const height = Math.ceil(masthead.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--anchor-offset", `${height + 12}px`);
+  };
+  updateAnchorOffset();
+  new ResizeObserver(updateAnchorOffset).observe(masthead);
+}
 
 function showLaunchState() {
   window.clearTimeout(timer);
@@ -22,7 +32,9 @@ function showLaunchState() {
   }
 
   countdown.hidden = true;
-  heroOpening.textContent = "参加申し込み受付中";
+  for (const label of openingLabels) {
+    label.textContent = "参加申し込み受付中";
+  }
   launchStatus.replaceChildren(
     "ご希望のプランを", document.createElement("wbr"),
     "選んで、", document.createElement("wbr"),
